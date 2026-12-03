@@ -19,9 +19,10 @@ export function validateGame(game, isNew) {
     return "Price cannot be negative."
   }
 
-  if (game.year !== null &&
-      (!Number.isInteger(game.year) || game.year <= 0 ||
-       game.year > new Date().getFullYear())) {
+  if (game.year === null) {
+    return null
+  } else if (!Number.isInteger(game.year) || game.year <= 0 ||
+       game.year > new Date().getFullYear()) {
     return "Invalid publication year."
   }
 
