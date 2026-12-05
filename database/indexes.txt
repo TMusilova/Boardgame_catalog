@@ -1,1 +1,1 @@
-db.boardgames.createIndex({ name: "text", description: "text" })
+db.games.createIndex({ name: "text", description: "text" })

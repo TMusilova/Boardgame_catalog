@@ -94,7 +94,7 @@ function Home() {
                             games.map(game => (
                                 <tr key={game.id} onClick={() => navigate(`/games/${game.id}`)}>
                                     <td>{game.name}</td>
-                                    <td>{genres.find(genre => genre.id === game.genre_id)?.name}</td>
+                                    <td>{genres.find(genre => genre.id === game.genreId)?.name}</td>
                                     <td>{game.publisher}</td>
                                     <td>{game.year}</td>
                                     <td title={game.description}>

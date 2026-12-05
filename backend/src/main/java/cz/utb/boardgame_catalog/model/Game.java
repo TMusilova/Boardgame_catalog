@@ -14,7 +14,7 @@ public class Game {
     private String publisher;
     private Integer year;
     private String description;
-    private Integer genre_id;
+    private Integer genreId;
 
     public String get_id() {
         return _id;
@@ -72,11 +72,11 @@ public class Game {
         this.description = description;
     }
 
-    public Integer getGenre_id() {
-        return genre_id;
+    public Integer getGenreId() {
+        return genreId;
     }
 
-    public void setGenre_id(Integer genre_id) {
-        this.genre_id = genre_id;
+    public void setGenreId(Integer genreId) {
+        this.genreId = genreId;
     }
 }

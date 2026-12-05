@@ -11,7 +11,7 @@ export function validateGame(game, isNew) {
     return "Description must contain at least 3 characters."
   }
 
-  if (game.genre_id === null) {
+  if (game.genreId === null) {
     return "Please select a genre."
   }
 

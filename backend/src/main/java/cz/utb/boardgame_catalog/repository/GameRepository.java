@@ -11,4 +11,6 @@ public interface GameRepository extends MongoRepository<Game, String> {
     List<Game> findAllByOrderByNameAsc();
 
     Optional<Game> findGameById(Integer id);
+
+    Optional<List<Game>> findGamesByGenreId(Integer id);
 }

@@ -11,4 +11,5 @@ public interface GenreRepository extends MongoRepository<Genre, String> {
     List<Genre> findAllByOrderByNameAsc();
 
     Optional<Genre> findGenreById(Integer id);
+
 }

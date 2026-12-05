@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.TextCriteria;
 import org.springframework.data.mongodb.core.query.TextQuery;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import cz.utb.boardgame_catalog.model.Game;
+import cz.utb.boardgame_catalog.model.Genre;
 import cz.utb.boardgame_catalog.repository.GameRepository;
 import cz.utb.boardgame_catalog.repository.GenreRepository;
 
@@ -81,8 +83,12 @@ public class GameController {
      * @return ResponseEntity containing the list of matching games.
      */
     @GetMapping("/api/games/search")
-    public ResponseEntity<?> getGameBySearch(@RequestParam String query) {
-        TextCriteria criteria = TextCriteria.forDefaultLanguage().matching(query);
+    public ResponseEntity<?> getGameBySearch(@RequestParam(required = false) String query) {
+        if (query == null || query.trim().isEmpty()) {
+            return ResponseEntity.status(400).body("Error: no query was given");
+        }
+
+        TextCriteria criteria = TextCriteria.forDefaultLanguage().matching(query.trim());
         Query searchQuery = TextQuery.queryText(criteria);
 
         List<Game> games = mongoTemplate.find(searchQuery, Game.class);
@@ -122,11 +128,11 @@ public class GameController {
         }
         game.setDescription(descr);
 
-        if (game.getGenre_id() == null || game.getGenre_id() <= 0) {
+        if (game.getGenreId() == null || game.getGenreId() <= 0) {
             return ResponseEntity.status(400).body("Genre ID is invalid or missing.");
         }
         // check genre exists
-        if (genreRepository.findGenreById(game.getGenre_id()).isEmpty()) {
+        if (genreRepository.findGenreById(game.getGenreId()).isEmpty()) {
             return ResponseEntity.status(400).body("Genre does not exist.");
         }
 
@@ -205,7 +211,7 @@ public class GameController {
      * @return ResponseEntity indicating the result of the deletion operation.
      */
     @DeleteMapping("/api/games/{id}")
-    public ResponseEntity<?> deleteGame(@PathVariable Integer id){
+    public ResponseEntity<?> deleteGame(@PathVariable Integer id) {
         // check the game exists
         Game existing = gameRepository.findGameById(id).orElse(null);
         if (existing == null) {
@@ -214,5 +220,26 @@ public class GameController {
 
         gameRepository.deleteById(existing.get_id());
         return ResponseEntity.status(200).body("Game deleted successfully.");
+    }
+
+    @GetMapping("api/genres/{id}/games")
+    public ResponseEntity<?> getGamesByGenreId(@PathVariable Integer id) {
+        Optional<Genre> genre = genreRepository.findGenreById(id);
+        if (genre.isEmpty()) {
+            return ResponseEntity.status(404).body("Genre with ID " + id + " not found.");
+        }
+
+        Optional<List<Game>> games = gameRepository.findGamesByGenreId(id);
+        return ResponseEntity.status(200).body(games);
+    }
+
+    @GetMapping("/api/games/cheap")
+    public ResponseEntity<?> findCheapGames(@RequestParam(required = false) Integer maxPrice) {
+        if (maxPrice == null || maxPrice < 1) {
+            return ResponseEntity.status(400).body("Error: no maximum price was given");
+        }
+
+        List<Game> games = mongoTemplate.find(Query.query(Criteria.where("price").lt(maxPrice)), Game.class);
+        return ResponseEntity.status(200).body(games);
     }
 }

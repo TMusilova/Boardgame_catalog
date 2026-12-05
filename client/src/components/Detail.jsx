@@ -21,7 +21,7 @@ function Details({ isNew = false }) {
         publisher: "",
         year: "",
         description: "",
-        genre_id: null
+        genreId: null
       })
     } else {
       fetch(`/api/games/${id}`)
@@ -230,11 +230,11 @@ function Details({ isNew = false }) {
           <Col sm="9">
             <select
               className="form-select"
-              value={game.genre_id ?? ""}
+              value={game.genreId ?? ""}
               required
               onChange={event => setGame({
                 ...game,
-                genre_id: event.target.value === "" ? null : Number(event.target.value)
+                genreId: event.target.value === "" ? null : Number(event.target.value)
               })}
             >
               <option value="">Select genre</option>
@@ -253,7 +253,7 @@ function Details({ isNew = false }) {
           </Col>
           <Col sm="9">
             <p className="form-label m-0" style={{ paddingLeft: "0.75rem" }}>
-              {genres.find(genre => genre.id === game.genre_id)?.id}
+              {genres.find(genre => genre.id === game.genreId)?.id}
             </p>
           </Col>
         </Row>
@@ -264,7 +264,7 @@ function Details({ isNew = false }) {
           </Col>
           <Col sm="9">
             <p className="form-label m-0" style={{ paddingLeft: "0.75rem" }}>
-              {genres.find(genre => genre.id === game.genre_id)?.description}
+              {genres.find(genre => genre.id === game.genreId)?.description}
             </p>
           </Col>
         </Row>

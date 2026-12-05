@@ -9,7 +9,7 @@
         "publisher": "Catan Studio",
         "year": 1995,
         "description": "Players collect and trade resources to build settlements, cities and roads.",
-        "genre_id": 1
+        "genreId": 1
     },
     {
         "_id": {
@@ -21,7 +21,7 @@
         "publisher": "Libellud",
         "year": 2008,
         "description": "Players use imaginative clues to describe beautifully illustrated cards.",
-        "genre_id": 3
+        "genreId": 3
     },
     {
         "_id": {
@@ -33,7 +33,7 @@
         "publisher": "Z-Man Games",
         "year": 2000,
         "description": "Players build a medieval landscape using tiles and place followers to score points.",
-        "genre_id": 2
+        "genreId": 2
     },
     {
         "_id": {
@@ -45,7 +45,7 @@
         "publisher": "Czech Games Edition",
         "year": 2015,
         "description": "Teams use one-word clues to identify their secret agents among word cards.",
-        "genre_id": 3
+        "genreId": 3
     },
     {
         "_id": {
@@ -57,7 +57,7 @@
         "publisher": "Mattel",
         "year": 1971,
         "description": "Players take turns matching a card from their hand to the top card of the discard pile by color, number, or symbol, aiming to be the first to get rid of all their cards while shouting \"UNO!\" when down to their last one.",
-        "genre_id": 3
+        "genreId": 3
     },
     {
         "_id": {
@@ -69,7 +69,7 @@
         "publisher": "Z-Man Games",
         "year": 2008,
         "description": "Players cooperate to stop the spread of diseases and save the world.",
-        "genre_id": 4
+        "genreId": 4
     },
     {
         "_id": {
@@ -81,7 +81,7 @@
         "publisher": "Next Move Games",
         "year": 2017,
         "description": "Players draft colorful tiles to create patterns and score points.",
-        "genre_id": 5
+        "genreId": 5
     },
     {
         "_id": {
@@ -93,7 +93,7 @@
         "publisher": "Parker Brothers",
         "year": 1935,
         "description": "Players buy, trade, and develop properties to collect rent and bankrupt their opponents.",
-        "genre_id": 1
+        "genreId": 1
     },
     {
         "_id": {
@@ -103,6 +103,6 @@
         "name": "Chess",
         "publisher": "",
         "description": "A classic two-player tactical strategy game played on an 8x8 checkered board with the goal of checkmating the opponent's king.",
-        "genre_id": 1
+        "genreId": 1
     }
 ]

@@ -13,7 +13,6 @@ import cz.utb.boardgame_catalog.repository.GenreRepository;
 
 @RestController
 public class GenreController {
-
     private final GenreRepository genreRepository;
 
     public GenreController(GenreRepository genreRepository) {
